@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cn0hx52mbex4h"]
+
+[ext_resource type="Script" uid="uid://b8gnmdxk7i6ik" path="res://door.gd" id="1_ba8gm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hun61"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ba8gm"]
+size = Vector3(1.4772339, 3.003067, 0.9501953)
+
+[node name="Door" type="StaticBody3D" unique_id=780236038]
+script = ExtResource("1_ba8gm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1079900381]
+transform = Transform3D(1.5, 0, 0, 0, 3, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("BoxMesh_hun61")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1644941522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014129639, -0.0023880005, 0.024902344)
+shape = SubResource("BoxShape3D_ba8gm")
+debug_color = Color(0.97668177, 0, 0.4063312, 1)

@@ -1,0 +1,576 @@
+[gd_scene format=3 uid="uid://dq7k362lk5bve"]
+
+[ext_resource type="PackedScene" uid="uid://bhfp2v7gempev" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bv05k6g4yh662" path="res://living_room_key.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://crn3bmluvebks" path="res://basement_key.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://dqa7dpmhrq6um" path="res://secret_room_key.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://cv303ionvo5y2" path="res://entrance_key.gd" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cn0hx52mbex4h" path="res://door.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://ci7i7wtfyg4tl" path="res://hud.gd" id="7_272bh"]
+
+[sub_resource type="Curve3D" id="Curve3D_ig7tw"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -4.001633, 0, -10.013149, 0, 0, 0, 0, 0, 0, 10.65522, 0, -10.015445, 0, 0, 0, 0, 0, 0, 11.724725, 0, -9.788167, 0, 0, 0, 0, 0, 0, 12.728978, 0, -9.342836, 0, 0, 0, 0, 0, 0, 13.612948, 0, -8.700275, 0, 0, 0, 0, 0, 0, 14.346582, 0, -7.8863473, 0, 0, 0, 0, 0, 0, 14.894693, 0.025756836, -6.9341965, 0, 0, 0, 0, 0, 0, 15.233983, 0.025756836, -5.8956943, 0, 0, 0, 0, 0, 0, 15.348265, 0.025756836, -4.8147235, 0, 0, 0, 0, 0, 0, 15.333728, 0.025512695, 4.752744, 0, 0, 0, 0, 0, 0, 15.226096, 0.025512695, 5.855125, 0, 0, 0, 0, 0, 0, 14.889311, 0.025512695, 6.894669, 0, 0, 0, 0, 0, 0, 14.341165, 0.025512695, 7.8450565, 0, 0, 0, 0, 0, 0, 13.611642, 0.025512695, 8.656918, 0, 0, 0, 0, 0, 0, 12.722561, 0.025512695, 9.304138, 0, 0, 0, 0, 0, 0, 11.719741, 0.025512695, 9.74964, 0, 0, 0, 0, 0, 0, 10.657104, 0.025512695, 9.9783325, 0, 0, 0, 0, 0, 0, -4.002151, 0.025512695, 9.991553),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 18
+up_vector_enabled = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(1, 0.7832031, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_1bvp3"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.595, 1.925, -3.997, 0, 0, 0, 0, 0, 0, -4.133, 5.865, -4.017, 0, 0, 0, 0, 0, 0, -4.135, 1.917, -4.012),
+"tilts": PackedFloat32Array(0, 0, 0)
+}
+point_count = 3
+
+[sub_resource type="Curve3D" id="Curve3D_0xm2m"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -4.003, 4, 9.717, 0, 0, 0, 0, 0, 0, -4.0030437, 3.9855957, 19.999691, 0, 0, 0, 0, 0, 0, -10.002694, 3.9855957, 19.999304, 0, 0, 0, 0, 0, 0, -10.002513, 3.9855957, -20.000257, 0, 0, 0, 0, 0, 0, -4.0029917, 3.9855957, -19.999987, 0, 0, 0, 0, 0, 0, -4.003, 4, -10.013),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[sub_resource type="Curve3D" id="Curve3D_h2yge"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -9.886, 4, -19.991, 0, 0, 0, 0, 0, 0, -14.003, 4, -19.99, 0, 0, 0, 0, 0, 0, -13.999677, 3.9855957, -26.978926, 0, 0, 0, 0, 0, 0, -4.0052834, 3.9855957, -26.982067, 0, 0, 0, 0, 0, 0, -4.01112, 3.9855957, -19.997414),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Curve3D" id="Curve3D_lquwl"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -9.259, -3.919, -5.664, 0, 0, 0, 0, 0, 0, -4.0385604, -3.9194016, -5.664494, 0, 0, 0, 0, 0, 0, -4.03538, -3.9194016, 6.823536, 0, 0, 0, 0, 0, 0, -14.043391, -3.9194016, 6.8224874, 0, 0, 0, 0, 0, 0, -14.028635, -3.9194016, -8.112982, 0, 0, 0, 0, 0, 0, -4.044494, -3.9194016, -8.1036),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[sub_resource type="Curve3D" id="Curve3D_7mycd"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -4.03481, -3.9194014, 6.909223, 0, 0, 0, 0, 0, 0, -4.0378633, -3.9194016, 13.7143, 0, 0, 0, 0, 0, 0, -19.023638, -3.9194016, 13.709865, 0, 0, 0, 0, 0, 0, -19.022959, -3.9194016, 6.8218527, 0, 0, 0, 0, 0, 0, -14.026595, -3.9194016, 6.820372),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2yge"]
+size = Vector3(1, 0.135, 0.6948242)
+
+[node name="Main" type="Node" unique_id=520500620]
+
+[node name="World" type="Node3D" parent="." unique_id=581450765]
+
+[node name="Player" parent="World" unique_id=1745670838 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.264734, 5.466195, -23.24691)
+run_speed = 5.0
+jump_velocity = 0.0
+
+[node name="staticGeometry" type="Node3D" parent="World" unique_id=874398214]
+
+[node name="1stFloor" type="CSGBox3D" parent="World/staticGeometry" unique_id=1534218884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9380932, -0.07448349, -0.009904861)
+use_collision = true
+size = Vector3(14.054716, 0.2, 20.005)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="World/staticGeometry/1stFloor" unique_id=2092141062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.178652, 0, -4.7917795)
+radius = 5.2421875
+height = 0.2
+sides = 30
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="World/staticGeometry/1stFloor" unique_id=1287445233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.186326, 0, 4.7786474)
+radius = 5.2421875
+height = 0.2
+sides = 30
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World/staticGeometry/1stFloor" unique_id=22593739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.686016, 0, 0)
+size = Vector3(3.46, 0.2, 9.6)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World/staticGeometry/1stFloor" unique_id=1044119552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.427622, 0.03702855, 3.5455387)
+size = Vector3(15.448984, 0.2, 24.334436)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="World/staticGeometry/1stFloor" unique_id=1764067630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.617944, 0.03702855, -6.873507)
+operation = 2
+size = Vector3(5.159518, 0.2, 2.2666273)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="World/staticGeometry/1stFloor" unique_id=1274907710]
+transform = Transform3D(1.0600601, -0.52991927, 0, 0.66239905, 0.8480481, 0, 0, 0, 1, -9.7106, 1.7709259, -6.873507)
+size = Vector3(5.285264, 0.2, 2.2666273)
+
+[node name="2ndFloor" type="CSGBox3D" parent="World/staticGeometry" unique_id=599726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.216367, 3.8856006, 0)
+use_collision = true
+size = Vector3(10.427734, 0.2, 40)
+
+[node name="livingRoomFloor" type="CSGBox3D" parent="World/staticGeometry/2ndFloor" unique_id=865225740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28290176, 0, -23.48438)
+use_collision = true
+size = Vector3(9.998535, 0.2, 7)
+
+[node name="lobbyWallPath" type="Path3D" parent="World/staticGeometry" unique_id=1357307861]
+curve = SubResource("Curve3D_ig7tw")
+
+[node name="lobbyWall" type="CSGPolygon3D" parent="World/staticGeometry/lobbyWallPath" unique_id=1550429584]
+use_collision = true
+polygon = PackedVector2Array(-0.1, 0, 0.1, 0, 0.1, 8, -0.1, 8)
+mode = 2
+path_node = NodePath("..")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World/staticGeometry/lobbyWallPath/lobbyWall" unique_id=643031687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9966063, 6.50148, 0)
+operation = 2
+size = Vector3(0.3, 2.9970398, 19.8)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World/staticGeometry/lobbyWallPath/lobbyWall" unique_id=1175825739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9966063, 5.9054184, 0)
+operation = 2
+size = Vector3(0.3, 4, 8)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="World/staticGeometry/lobbyWallPath/lobbyWall" unique_id=399880660]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.999, 1.5, -6.79)
+operation = 2
+size = Vector3(1.5, 3, 0.4)
+
+[node name="staircaseMain" type="Node3D" parent="World/staticGeometry" unique_id=635851323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.245, -1.891, 0)
+
+[node name="steps" type="Node3D" parent="World/staticGeometry/staircaseMain" unique_id=1230484598]
+
+[node name="step01" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=2127748979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5.75, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step02" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=662902605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 5.5, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step03" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=1363360417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 5.25, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step04" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=760944321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 5, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step05" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=1948021335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 4.76, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step06" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=1830903420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 4.5, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step07" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=687791580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 4.25, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step08" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=1578375558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 4, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step09" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=365191279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 3.75, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step10" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=1560647770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 3.5, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step11" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=2014324160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.25, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step12" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=611292884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 3, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step13" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=816315923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 2.75, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step14" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=1595724062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 2.5, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step15" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=77986995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.25, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step16" type="CSGBox3D" parent="World/staticGeometry/staircaseMain/steps" unique_id=1149381549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="ramp" type="StaticBody3D" parent="World/staticGeometry/staircaseMain" unique_id=1682212990]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/staticGeometry/staircaseMain/ramp" unique_id=658996150]
+transform = Transform3D(0.32139382, -6.1283555, 0, 0.38302222, 5.142301, 0, 0, 0, 8, -1.6076111, 3.6722736, 0.002770424)
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="World/staticGeometry/staircaseMain" unique_id=1130269008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1695876, 1.7787066, -3.845384)
+polygon = PackedVector2Array(0, 0, 5, 0, 0, 4.09)
+depth = 0.21
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="World/staticGeometry/staircaseMain" unique_id=346678146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1695876, 1.7787066, 4.0069156)
+polygon = PackedVector2Array(0, 0, 5, 0, 0, 4.09)
+depth = 0.21
+
+[node name="Path3D" type="Path3D" parent="World/staticGeometry/staircaseMain/CSGPolygon3D2" unique_id=289845765]
+curve = SubResource("Curve3D_1bvp3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World/staticGeometry" unique_id=802484195]
+transform = Transform3D(0.27060062, -0.098957434, -0.9575922, 0, -0.9947028, 0.10279245, -0.9626917, -0.0278157, -0.26916718, 0, 0, 0)
+
+[node name="roof" type="CSGBox3D" parent="World/staticGeometry" unique_id=602850206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03704834, 7.9047055, -0.009904861)
+use_collision = true
+size = Vector3(20.005, 0.2, 20.005)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="World/staticGeometry/roof" unique_id=702107699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.143973, 0, -4.7917795)
+radius = 5.2421875
+height = 0.2
+sides = 30
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="World/staticGeometry/roof" unique_id=1360074905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.141528, 0, 4.7786474)
+radius = 5.2421875
+height = 0.2
+sides = 30
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World/staticGeometry/roof" unique_id=1584729465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.659977, 0, 0)
+size = Vector3(3.46, 0.2, 9.6)
+
+[node name="2ndFloor" type="CSGBox3D" parent="World/staticGeometry/roof" unique_id=1203988370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.002, 0, 0)
+use_collision = true
+size = Vector3(6, 0.2, 40)
+
+[node name="livingRoomFloor" type="CSGBox3D" parent="World/staticGeometry/roof" unique_id=1985047112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.942766, 0, -23.48438)
+use_collision = true
+size = Vector3(9.998535, 0.2, 7)
+
+[node name="2ndFloorWallPath" type="Path3D" parent="World/staticGeometry" unique_id=959292088]
+curve = SubResource("Curve3D_0xm2m")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="World/staticGeometry/2ndFloorWallPath" unique_id=276342989]
+use_collision = true
+polygon = PackedVector2Array(-0.1, 0, 0.1, 0, 0.1, 4, -0.1, 4)
+mode = 2
+path_node = NodePath("..")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World/staticGeometry/2ndFloorWallPath/CSGPolygon3D" unique_id=138428724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0024996, 5.4137163, -20.060482)
+operation = 2
+size = Vector3(1.5, 3, 0.4)
+
+[node name="livingRoomWallPath" type="Path3D" parent="World/staticGeometry" unique_id=1389811047]
+curve = SubResource("Curve3D_h2yge")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="World/staticGeometry/livingRoomWallPath" unique_id=1162116863]
+use_collision = true
+polygon = PackedVector2Array(-0.1, 0, 0.1, 0, 0.1, 4, -0.1, 4)
+mode = 2
+path_node = NodePath("..")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+
+[node name="bed" type="Node3D" parent="World/staticGeometry" unique_id=1598676196]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="World/staticGeometry/bed" unique_id=1218927453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.480251, 4.0925303, -26.169273)
+use_collision = true
+size = Vector3(2, 0.2, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World/staticGeometry/bed" unique_id=761341491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8646755, 4.1821218, -26.169273)
+use_collision = true
+size = Vector3(0.36567187, 0.2, 0.68)
+
+[node name="drawer" type="CSGBox3D" parent="World/staticGeometry" unique_id=1902986626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.140704, 4.4949694, -20.47166)
+use_collision = true
+size = Vector3(2, 1, 0.75)
+
+[node name="staircaseBasement" type="Node3D" parent="World/staticGeometry" unique_id=521537242]
+transform = Transform3D(-1.08, 0, -4.5298744e-08, 0, 1, 0, 1.6307547e-07, 0, -0.3, -8.578, -5.832952, -6.898)
+
+[node name="steps" type="Node3D" parent="World/staticGeometry/staircaseBasement" unique_id=1295607812]
+
+[node name="step01" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=318838170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5.75, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step02" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=1153018984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 5.5, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step03" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=239247930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 5.25, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step04" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=738135517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 5, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step05" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=647976836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 4.76, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step06" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=1484512059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 4.5, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step07" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=1916517476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 4.25, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step08" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=420768465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 4, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step09" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=1662126161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 3.75, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step10" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=731029233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 3.5, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step11" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=1246599627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.25, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step12" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=1115831372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 3, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step13" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=312402616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 2.75, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step14" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=512084344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 2.5, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step15" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=732592483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.25, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="step16" type="CSGBox3D" parent="World/staticGeometry/staircaseBasement/steps" unique_id=562302843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2, 0)
+size = Vector3(0.3, 0.25, 8)
+
+[node name="ramp" type="StaticBody3D" parent="World/staticGeometry/staircaseBasement" unique_id=718981987]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/staticGeometry/staircaseBasement/ramp" unique_id=218979778]
+transform = Transform3D(0.3213938, -6.262413, 6.536993e-13, 0.3830222, 5.2547884, 5.605074e-14, -4.2632564e-14, 4.5474735e-13, 7.9999995, -1.8335519, 3.672273, 0.002773285)
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="World/staticGeometry/staircaseBasement" unique_id=1709560198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1695876, 1.7787066, -3.845384)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 5, 0, 0, 4.09)
+depth = 0.21
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="World/staticGeometry/staircaseBasement" unique_id=30478576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1695876, 1.7787066, 4.0069156)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 5, 0, 0, 4.09)
+depth = 0.21
+
+[node name="Path3D" type="Path3D" parent="World/staticGeometry/staircaseBasement/CSGPolygon3D2" unique_id=408268014]
+curve = SubResource("Curve3D_1bvp3")
+
+[node name="basementFloor" type="CSGBox3D" parent="World/staticGeometry" unique_id=222996384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.038847, -4.0194016, -0.6446018)
+use_collision = true
+size = Vector3(10.011475, 0.2, 14.942017)
+
+[node name="basementFloor" type="CSGBox3D" parent="World/staticGeometry/basementFloor" unique_id=129352420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4946136, 0, 10.910734)
+use_collision = true
+size = Vector3(15.000702, 0.2, 6.903137)
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="World/staticGeometry" unique_id=692363547]
+use_collision = true
+polygon = PackedVector2Array(-0.1, 0, 0.1, 0, 0.1, 7.8, -0.1, 7.8)
+mode = 2
+path_node = NodePath("Path3D")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+
+[node name="Path3D" type="Path3D" parent="World/staticGeometry/CSGPolygon3D" unique_id=1405339957]
+curve = SubResource("Curve3D_lquwl")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="World/staticGeometry/CSGPolygon3D" unique_id=2039996154]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, -9.419634, -2.4226127, 6.777059)
+operation = 2
+size = Vector3(1.5, 3, 0.4)
+
+[node name="CSGPolygon3D2" type="CSGPolygon3D" parent="World/staticGeometry" unique_id=31467239]
+use_collision = true
+polygon = PackedVector2Array(-0.1, 0, 0.1, 0, 0.1, 4, -0.1, 4)
+mode = 2
+path_node = NodePath("Path3D")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+
+[node name="Path3D" type="Path3D" parent="World/staticGeometry/CSGPolygon3D2" unique_id=1521288589]
+curve = SubResource("Curve3D_7mycd")
+
+[node name="drawer2" type="CSGBox3D" parent="World/staticGeometry" unique_id=1191168684]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5142288, 0.50767756, 7.0718646)
+use_collision = true
+size = Vector3(2, 1, 0.75)
+
+[node name="drawer3" type="CSGBox3D" parent="World/staticGeometry" unique_id=944718403]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.529114, -3.404771, 10.311108)
+use_collision = true
+size = Vector3(2, 1, 0.75)
+
+[node name="drawer4" type="CSGBox3D" parent="World/staticGeometry" unique_id=1457925088]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.553366, -3.4388747, -0.64881516)
+use_collision = true
+size = Vector3(2, 0.98095703, 0.75)
+
+[node name="items" type="Node3D" parent="World" unique_id=1081339257]
+
+[node name="livingRoomKey" type="StaticBody3D" parent="World/items" unique_id=1341611000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.947329, -4.4107704)
+script = ExtResource("2_0xm2m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/items/livingRoomKey" unique_id=1133629480]
+transform = Transform3D(0.305, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -10.522923, -0.9082761, -16.269129)
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/items/livingRoomKey" unique_id=23619123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.684517, -0.88216877, -16.027374)
+shape = SubResource("BoxShape3D_h2yge")
+
+[node name="basementKey" type="StaticBody3D" parent="World/items" unique_id=1114205075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.947329, -4.4107704)
+script = ExtResource("3_h2yge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/items/basementKey" unique_id=1035513825]
+transform = Transform3D(-1.3331974e-08, 0, 0.1, 0, 0.1, 0, -0.305, 0, -4.371139e-09, -3.4007547, -4.901074, 11.651336)
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/items/basementKey" unique_id=1509422074]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5057876, -4.874967, 11.651538)
+shape = SubResource("BoxShape3D_h2yge")
+
+[node name="secretRoomKey" type="StaticBody3D" parent="World/items" unique_id=458036073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.947329, -4.4107704)
+script = ExtResource("4_1bvp3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/items/secretRoomKey" unique_id=1821827453]
+transform = Transform3D(-1.3331974e-08, 0, 0.1, 0, 0.1, 0, -0.305, 0, -4.371139e-09, -13.497502, -8.844491, 3.7799628)
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/items/secretRoomKey" unique_id=916361862]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.526522, -8.818383, 3.7618365)
+shape = SubResource("BoxShape3D_h2yge")
+
+[node name="entranceKey" type="StaticBody3D" parent="World/items" unique_id=1110531471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.947329, -4.4107704)
+script = ExtResource("5_lquwl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/items/entranceKey" unique_id=1569033661]
+transform = Transform3D(-1.3331974e-08, 0, 0.1, 0, 0.1, 0, -0.305, 0, -4.371139e-09, -18.61329, -8.807612, 14.780002)
+mesh = SubResource("BoxMesh_ig7tw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/items/entranceKey" unique_id=1713572370]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -18.49642, -8.781505, 14.801264)
+shape = SubResource("BoxShape3D_h2yge")
+
+[node name="doors" type="Node3D" parent="World" unique_id=1987263101]
+
+[node name="livingRoomDoor" parent="World/doors" unique_id=780236038 instance=ExtResource("6_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9964943, 5.41398, -20.014345)
+required_key_id = "living_room_key"
+required_key_name = "Ключ от спальни"
+
+[node name="basementDoor" parent="World/doors" unique_id=658109491 instance=ExtResource("6_7mycd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.05538, 1.5089657, -6.7972703)
+
+[node name="secretRoomDoor" parent="World/doors" unique_id=1916020335 instance=ExtResource("6_7mycd")]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, -9.421106, -2.4212995, 6.9389305)
+required_key_id = "secret_room_key"
+required_key_name = "Ключ от потайной комнаты"
+
+[node name="entranceDoor" parent="World/doors" unique_id=837931786 instance=ExtResource("6_7mycd")]
+transform = Transform3D(-8.742278e-08, 0, 1, 0, 1, 0, -2, 0, -4.371139e-08, 15.210854, 1.520776, -0.15290976)
+required_key_id = "entrance_key"
+required_key_name = "Ключ от входной двери"
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=255139428]
+script = ExtResource("7_272bh")
+
+[node name="inventoryLabel" type="Label" parent="HUD" unique_id=45749242]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 43.0
+
+[node name="notificationLabel" type="Label" parent="HUD" unique_id=996296116]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 60.0
+offset_bottom = 83.0
+
+[node name="notificationTimer" type="Timer" parent="HUD" unique_id=1602795676]
+wait_time = 2.5
+one_shot = true
+autostart = true
