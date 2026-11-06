@@ -65,14 +65,7 @@ func _physics_process(delta: float) -> void:
 
 	# Выбираем скорость ходьбы или бега
 	var speed: float = walk_speed
-	
-	if Input.is_key_pressed(KEY_W):
-		print(
-			"W нажата. move_forward = ",
-			Input.is_action_pressed("move_forward"),
-			" | Позиция = ",
-			global_position
-		)
+
 
 	if Input.is_action_pressed("sprint"):
 		speed = run_speed
