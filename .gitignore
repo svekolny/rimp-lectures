@@ -4,3 +4,4 @@ _tmp/
 _shots/
 _tools/
 *.log
+dist/
