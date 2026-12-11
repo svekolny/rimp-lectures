@@ -1,3 +1,6 @@
-# Godot 4+ specific ignores
+﻿# Репозиторий проекта
 .godot/
-/android/
+_tmp/
+_shots/
+_tools/
+*.log

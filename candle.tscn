@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://puzzle_candle.gd" id="1"]
+[ext_resource type="Texture2D" path="res://ui/flame_glow.png" id="2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_candle"]
+size = Vector3(0.3, 1.2, 0.3)
+
+[sub_resource type="SphereMesh" id="SphereMesh_flame"]
+radius = 0.075
+height = 0.22
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flame"]
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.42, 1)
+emission_enabled = true
+emission = Color(1, 0.55, 0.2, 1)
+emission_energy_multiplier = 9.0
+
+[node name="Candle" type="StaticBody3D"]
+script = ExtResource("1")
+
+[node name="CandleBase" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 0.025, 0)
+radius = 0.09
+height = 0.05
+sides = 12
+
+[node name="CandleStem" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 0.225, 0)
+radius = 0.03
+height = 0.35
+sides = 10
+
+[node name="Wax" type="CSGCylinder3D" parent="."]
+position = Vector3(0, 0.8, 0)
+radius = 0.045
+height = 0.8
+sides = 12
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.28, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_flame")
+surface_material_override/0 = SubResource("StandardMaterial3D_flame")
+
+[node name="Glow" type="Sprite3D" parent="."]
+position = Vector3(0, 1.3, 0)
+pixel_size = 0.009
+billboard = 1
+shaded = false
+modulate = Color(1, 0.6, 0.25, 0.0)
+texture = ExtResource("2")
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.3, 0)
+light_color = Color(1, 0.62, 0.28, 1)
+light_energy = 0.0
+omni_range = 5.0
+shadow_enabled = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("BoxShape3D_candle")
