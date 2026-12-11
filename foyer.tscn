@@ -1,0 +1,97 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://candle_puzzle.gd" id="1"]
+[ext_resource type="PackedScene" path="res://candle.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://note.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://key_bureau.tscn" id="4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_coals"]
+size = Vector3(0.1, 0.09, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coals"]
+shading_mode = 0
+albedo_color = Color(1, 0.4, 0.12, 1)
+emission_enabled = true
+emission = Color(1, 0.33, 0.08, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chimney"]
+size = Vector3(0.9, 3.6, 1.9)
+
+[node name="Foyer" type="Node3D"]
+
+[node name="Chimney" type="CSGBox3D" parent="."]
+position = Vector3(-18.75, 1.8, 4.0)
+use_collision = true
+size = Vector3(0.9, 3.6, 1.9)
+
+[node name="Firebox" type="CSGBox3D" parent="."]
+position = Vector3(-18.29, 0.45, 4.0)
+size = Vector3(0.08, 0.8, 1.15)
+
+[node name="Hearth" type="CSGBox3D" parent="."]
+position = Vector3(-18.4, 0.06, 4.0)
+use_collision = true
+size = Vector3(1.5, 0.12, 2.2)
+
+[node name="Mantel" type="CSGBox3D" parent="."]
+position = Vector3(-18.5, 1.65, 4.0)
+use_collision = true
+size = Vector3(1.3, 0.12, 2.2)
+
+[node name="PortraitFrame" type="CSGBox3D" parent="."]
+position = Vector3(-18.26, 2.55, 4.0)
+size = Vector3(0.06, 1.0, 0.75)
+
+[node name="PortraitCanvas" type="CSGBox3D" parent="."]
+position = Vector3(-18.31, 2.55, 4.0)
+size = Vector3(0.02, 0.84, 0.6)
+
+[node name="Coals" type="MeshInstance3D" parent="."]
+position = Vector3(-18.34, 0.2, 4.0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_coals")
+surface_material_override/0 = SubResource("StandardMaterial3D_coals")
+
+[node name="FireLight" type="OmniLight3D" parent="."]
+position = Vector3(-18.1, 0.95, 4.0)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 2.8
+omni_range = 10.0
+shadow_enabled = false
+
+[node name="MantelLight" type="OmniLight3D" parent="."]
+position = Vector3(-18.05, 2.95, 4.0)
+light_color = Color(1, 0.72, 0.45, 1)
+light_energy = 0.9
+omni_range = 4.5
+shadow_enabled = false
+
+[node name="CandleManager" type="Node3D" parent="."]
+script = ExtResource("1")
+
+[node name="CandleShort" parent="." instance=ExtResource("2")]
+position = Vector3(-18.1, 1.71, 3.0)
+order_index = 0
+candle_height = 0.8
+
+[node name="CandleMiddle" parent="." instance=ExtResource("2")]
+position = Vector3(-18.1, 1.71, 4.0)
+order_index = 1
+candle_height = 1.0
+
+[node name="CandleTall" parent="." instance=ExtResource("2")]
+position = Vector3(-18.1, 1.71, 5.0)
+order_index = 2
+candle_height = 1.2
+
+[node name="Plaque" parent="." instance=ExtResource("3")]
+position = Vector3(-19.1, 2.0, 2.6)
+rotation = Vector3(0, 0, -1.5708)
+note_title = "Табличка у камина"
+note_text = "В этом доме свечи зажигали от младшей к старшей.\nХозяйка верила: так души находят дорогу домой.\nМладшая всегда стояла первой — она была ниже всех."
+hand = "plaque"
+
+[node name="Bureau" parent="." instance=ExtResource("4")]
+position = Vector3(-18.25, 0.03, 6.9)
+rotation = Vector3(0, 1.5708, 0)

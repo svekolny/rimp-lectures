@@ -1,0 +1,104 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp_basement"]
+size = Vector3(6.4, 0.2, 2.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp_main"]
+size = Vector3(6.1, 0.2, 8.2)
+
+[node name="Shell" type="Node3D"]
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="WingWallWest" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, 1.9, 3.55)
+use_collision = true
+size = Vector3(0.4, 3.8, 24.6)
+
+[node name="WingWallSouth" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 1.9, 15.75)
+use_collision = true
+size = Vector3(15.9, 3.8, 0.4)
+
+[node name="WingWallNorth" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, 1.9, -8.75)
+use_collision = true
+size = Vector3(15.9, 3.8, 0.4)
+
+[node name="WingWallEast" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.55, 1.9, 12.9)
+use_collision = true
+size = Vector3(0.4, 3.8, 5.8)
+
+[node name="BedroomWallFill" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.95, 6.0, -20.0)
+use_collision = true
+size = Vector3(0.4, 4.0, 0.4)
+
+[node name="SecretWallWest" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.2, -1.99, 10.3)
+use_collision = true
+size = Vector3(0.4, 3.9, 7.3)
+
+[node name="SecretWallSouth" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.25, -1.99, 13.85)
+use_collision = true
+size = Vector3(15.9, 3.9, 0.4)
+
+[node name="SecretWallEast" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, -1.99, 10.3)
+use_collision = true
+size = Vector3(0.4, 3.9, 7.3)
+
+[node name="Floors" type="Node3D" parent="."]
+
+[node name="EntranceFloorPatch" type="CSGBox3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.95, -0.074, 0)
+use_collision = true
+size = Vector3(2.2, 0.2, 9.6)
+
+[node name="Porch" type="CSGBox3D" parent="Floors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.0, -0.074, 0)
+use_collision = true
+size = Vector3(3.2, 0.2, 5.0)
+
+[node name="Ceilings" type="Node3D" parent="."]
+
+[node name="WingCeiling" type="CSGBox3D" parent="Ceilings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.8, 3.89, 3.55)
+use_collision = true
+size = Vector3(4.8, 0.2, 24.6)
+
+[node name="EntranceCeiling" type="CSGBox3D" parent="Ceilings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.0, 3.3, 0)
+use_collision = true
+size = Vector3(5.9, 0.2, 9.6)
+
+[node name="Stairs" type="Node3D" parent="."]
+
+[node name="MainStairLanding" type="CSGBox3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 3.89, 0)
+use_collision = true
+size = Vector3(0.4, 0.2, 8.2)
+
+[node name="BasementRamp" type="StaticBody3D" parent="Stairs"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs/BasementRamp"]
+transform = Transform3D(0.794, -0.608, 0, 0.608, 0.794, 0, 0, 0, 1, -6.64, -1.91, -6.9)
+shape = SubResource("BoxShape3D_ramp_basement")
+
+[node name="MainRamp" type="StaticBody3D" parent="Stairs"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs/MainRamp"]
+transform = Transform3D(0.758, 0.652, 0, -0.652, 0.758, 0, 0, 0, 1, -1.42, 1.97, 0)
+shape = SubResource("BoxShape3D_ramp_main")
+
+[node name="MainStairBody" type="CSGBox3D" parent="Stairs"]
+transform = Transform3D(0.758, 0.652, 0, -0.652, 0.758, 0, 0, 0, 1, -2.007, 1.288, 0)
+use_collision = true
+size = Vector3(6.1, 1.6, 8.2)
+
+[node name="BasementStairBody" type="CSGBox3D" parent="Stairs"]
+transform = Transform3D(0.794, -0.608, 0, 0.608, 0.794, 0, 0, 0, 1, -6.093, -2.625, -6.9)
+use_collision = true
+size = Vector3(6.4, 1.6, 2.8)

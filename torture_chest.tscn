@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://torture_chest.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chest"]
+size = Vector3(0.95, 0.75, 0.65)
+
+[node name="Chest" type="StaticBody3D"]
+script = ExtResource("1")
+
+[node name="Body" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.3, 0)
+size = Vector3(0.9, 0.6, 0.6)
+
+[node name="Lid" type="Node3D" parent="."]
+position = Vector3(0, 0.62, 0.3)
+
+[node name="LidMesh" type="CSGBox3D" parent="Lid"]
+position = Vector3(0, 0.05, -0.3)
+size = Vector3(0.94, 0.1, 0.62)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.38, 0)
+shape = SubResource("BoxShape3D_chest")

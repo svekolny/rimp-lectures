@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://torture_room.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_torture"]
+size = Vector3(16, 4, 8)
+
+[node name="TortureRoom" type="Node3D"]
+script = ExtResource("1")

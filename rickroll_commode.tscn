@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://rickroll_note.tscn" id="1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_commode"]
+size = Vector3(1.24, 0.78, 0.64)
+
+[node name="RickrollCommode" type="StaticBody3D"]
+
+[node name="Body" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+size = Vector3(1.2, 0.72, 0.6)
+
+[node name="Top" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+size = Vector3(1.26, 0.06, 0.64)
+
+[node name="DrawerLine1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.305)
+size = Vector3(1.02, 0.02, 0.02)
+
+[node name="DrawerLine2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -0.305)
+size = Vector3(1.02, 0.02, 0.02)
+
+[node name="Knob1" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.5, -0.33)
+radius = 0.025
+height = 0.05
+sides = 8
+
+[node name="Knob2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.27, -0.33)
+radius = 0.025
+height = 0.05
+sides = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+shape = SubResource("BoxShape3D_commode")
+
+[node name="Note" parent="." instance=ExtResource("1")]
+position = Vector3(0, 0.784, 0)

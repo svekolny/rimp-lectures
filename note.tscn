@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://note.gd" id="1"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_note"]
+size = Vector2(0.21, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_note"]
+size = Vector3(0.46, 0.14, 0.52)
+
+[node name="Note" type="StaticBody3D"]
+script = ExtResource("1")
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.98, 0, -0.17, 0, 1, 0, 0.17, 0, 0.98, 0, 0.004, 0)
+mesh = SubResource("PlaneMesh_note")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("BoxShape3D_note")
