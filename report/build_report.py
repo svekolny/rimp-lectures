@@ -17,10 +17,9 @@ def pic(name):
 
 
 r = GostReport(
-    topic="Разработка интерактивных взаимодействий и визуального стиля "
-          "в хоррор-игре на Godot 4",
+    topic="Интерактивные предметы и их взаимодействия",
     discipline="РИМП",
-    student="Смирнов А. А.",
+    student="Смирнов Артём, Харченко Константин, Федяев Артём, Арустамян Артём",
     group="О737Б",
     teacher="Землянская Е. Р.",
     work_type="ПРАКТИЧЕСКАЯ РАБОТА",
@@ -256,4 +255,45 @@ r.references([
 ])
 
 r.save(OUT)
+
+# Четыре фамилии в титульном листе: уменьшить кегль, чтобы блок «город, год»
+# остался на первой странице, как в бланке кафедры.
+from docx import Document
+from docx.shared import Pt
+
+_doc = Document(OUT)
+for _table in _doc.tables[:6]:
+    for _row in _table.rows:
+        for _cell in _row.cells:
+            if "Смирнов Артём" in _cell.text and "Харченко" in _cell.text:
+                for _p in _cell.paragraphs:
+                    _p.paragraph_format.space_before = Pt(0)
+                    _p.paragraph_format.space_after = Pt(0)
+                    for _r in _p.runs:
+                        _r.font.size = Pt(10)
+_doc.save(OUT)
+
+# Убрать лишнюю высоту распорки перед блоком «город, год», иначе четыре
+# фамилии выталкивают год на вторую страницу.
+from docx.table import Table
+from docx.text.paragraph import Paragraph
+
+_doc = Document(OUT)
+_body = _doc.element.body
+_children = list(_body)
+for _i, _el in enumerate(_children):
+    if _el.tag.endswith("tbl"):
+        _tbl = Table(_el, _doc)
+        _text = " ".join(_c.text for _row in _tbl.rows for _c in _row.cells)
+        if "Санкт-Петербург" in _text:
+            _j = _i - 1
+            while _j >= 0 and not _children[_j].tag.endswith("p"):
+                _j -= 1
+            if _j >= 0:
+                _p = Paragraph(_children[_j], _doc)
+                _p.paragraph_format.space_before = Pt(0)
+                _p.paragraph_format.space_after = Pt(0)
+                _p.paragraph_format.line_spacing = 1
+            break
+_doc.save(OUT)
 print("saved", OUT)
