@@ -83,11 +83,11 @@ func _make_environment() -> void:
 	env.background_color = Color(0.004, 0.006, 0.008)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.20, 0.24, 0.30)
-	env.ambient_light_energy = 0.025
+	env.ambient_light_energy = 0.045
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = 0.6
+	env.tonemap_exposure = 0.72
 	env.tonemap_white = 4.0
 
 	env.glow_enabled = false
@@ -98,7 +98,7 @@ func _make_environment() -> void:
 	env.fog_mode = Environment.FOG_MODE_DEPTH
 	env.fog_light_color = Color(0.02, 0.03, 0.025)
 	env.fog_light_energy = 0.8
-	env.fog_density = 0.045
+	env.fog_density = 0.04
 	env.fog_sky_affect = 0.0
 
 	env.adjustment_enabled = true
@@ -141,7 +141,7 @@ func _make_lights() -> void:
 		var l := OmniLight3D.new()
 		l.position = data[0]
 		l.light_color = data[1]
-		l.light_energy = data[2] * 0.55
+		l.light_energy = data[2] * 0.72
 		l.omni_range = data[3]
 		l.shadow_enabled = data[4]
 		l.omni_attenuation = 1.0
@@ -163,7 +163,7 @@ func _make_lights() -> void:
 func _tune_existing_lights(world: Node3D) -> void:
 	var sun := world.find_child("DirectionalLight3D", true, false)
 	if sun is DirectionalLight3D:
-		sun.light_energy = 0.08
+		sun.light_energy = 0.11
 		sun.light_color = Color(0.5, 0.6, 0.9)
 		sun.shadow_enabled = false
 

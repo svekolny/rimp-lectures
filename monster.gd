@@ -39,6 +39,7 @@ var cooldown: float = 40.0
 var time: float = 0.0
 var body: Node3D
 var first_spawn: bool = false
+var _left_start_room: bool = false
 
 var _model: Node3D
 var _skel: Skeleton3D
@@ -48,6 +49,8 @@ var _glow: OmniLight3D
 var _spawn_3d: AudioStreamPlayer3D
 var _breath_3d: AudioStreamPlayer3D
 var _spawn_t: float = 0.0
+var _eye_hold_t: float = 0.0
+var _eye_hold_need: float = 0.0
 
 
 func _ready() -> void:
@@ -56,7 +59,7 @@ func _ready() -> void:
 	_find_hud()
 	_build_body()
 	visible = false
-	cooldown = 18.0 + randf() * 7.0
+	cooldown = 36.0 + randf() * 14.0
 
 
 func _find_hud() -> void:
@@ -82,6 +85,12 @@ func _physics_process(delta: float) -> void:
 	if state == "idle":
 		if GameState.ui_blocked or GameState.eyes_closed:
 			return
+		# В первой комнате (спальне) бабайка не появляется.
+		if _in_start_room():
+			return
+		if not _left_start_room:
+			_left_start_room = true
+			cooldown = 8.0 + randf() * 5.0
 		cooldown -= delta
 		if cooldown <= 0.0:
 			_spawn()
@@ -92,11 +101,13 @@ func _physics_process(delta: float) -> void:
 func _spawn() -> void:
 	var point: Variant = _pick_point()
 	if point == null:
-		cooldown = 6.0
+		cooldown = 12.0
 		return
 	global_position = point
 	time = 0.0
 	_spawn_t = 0.0
+	_eye_hold_t = 0.0
+	_eye_hold_need = 0.0
 	visible = true
 	state = "approach"
 	_face_player()
@@ -113,7 +124,7 @@ func _spawn() -> void:
 		player.shake(0.06, 0.55)
 	if not first_spawn:
 		first_spawn = true
-		GameState.notify("Ты слышишь её. Не смотри ей в глаза. Закрой глаза — и она уйдёт")
+		GameState.notify("Ты слышишь её. Закрой глаза и держи их закрытыми, пока не станет тихо")
 
 
 func _pick_point() -> Variant:
@@ -137,6 +148,13 @@ func _zone() -> String:
 	return "basement" if p.z < 6.8 else "torture"
 
 
+func _in_start_room() -> bool:
+	if player == null:
+		return false
+	var p := player.global_position
+	return p.y > 2.5 and p.z < -19.2
+
+
 func _approach(delta: float) -> void:
 	if player == null:
 		return
@@ -149,11 +167,23 @@ func _approach(delta: float) -> void:
 	var dy := absf(player.global_position.y - global_position.y)
 
 	if GameState.eyes_closed:
-		if dist > CATCH_DISTANCE + EYE_MARGIN and dy < 2.0:
-			_vanish("Шаги стихли. На время.")
-			return
-		_start_game()
+		if _eye_hold_need <= 0.0:
+			_eye_hold_need = randf_range(3.0, 6.0)
+			_eye_hold_t = 0.0
+			GameState.notify("Держи глаза закрытыми, пока не станет тихо")
+		_eye_hold_t += delta
+		if _eye_hold_t >= _eye_hold_need:
+			_eye_hold_need = 0.0
+			_eye_hold_t = 0.0
+			GameState.restore_sanity(GameState.SANITY_REFILL_EYES)
+			_vanish("")
+			_find_hud()
+			if hud != null and hud.has_method("eyes_signal"):
+				hud.eyes_signal()
+			GameState.notify("Тихо. Она ушла. Открывай глаза")
 		return
+	_eye_hold_need = 0.0
+	_eye_hold_t = 0.0
 
 	if dy > 2.2 or dist > 22.0:
 		_vanish("")
@@ -180,7 +210,9 @@ func _face_player() -> void:
 func _vanish(message: String) -> void:
 	visible = false
 	state = "idle"
-	cooldown = 4.5 + randf() * 3.0
+	cooldown = 9.0 + randf() * 6.0
+	_eye_hold_t = 0.0
+	_eye_hold_need = 0.0
 	_stop_audio()
 	GameState.play_sfx("monster_whisper")
 	if not message.is_empty():
@@ -210,7 +242,8 @@ func _on_game_finished(success: bool) -> void:
 		return
 	if success:
 		_hide()
-		cooldown = 10.0 + randf() * 4.0
+		cooldown = 20.0 + randf() * 8.0
+		GameState.restore_sanity(GameState.SANITY_REFILL_OSU)
 		GameState.notify("Ты выдержал. Оно ушло.")
 		GameState.play_sfx("monster_whisper")
 	else:
@@ -225,6 +258,8 @@ func _on_game_finished(success: bool) -> void:
 func _hide() -> void:
 	visible = false
 	state = "idle"
+	_eye_hold_t = 0.0
+	_eye_hold_need = 0.0
 	_stop_audio()
 	if body != null:
 		body.position.y = 0.0

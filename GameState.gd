@@ -11,6 +11,8 @@ signal code_submitted(code: String)
 signal ending_requested
 signal scare
 signal objective_changed(text: String)
+signal sanity_changed(value: float)
+signal sanity_depleted
 
 # Текущая подсказка «куда идти»
 var objective: String = ""
@@ -30,6 +32,14 @@ var code_owner: Node = null
 # Механика закрытых глаз
 var eyes_closed: bool = false
 signal eyes_changed(closed: bool)
+
+# Рассудок: 1.0 — полный, 0.0 — игра закончена.
+# Базовая утечка — 4 минуты на полную шкалу; с закрытыми глазами — втрое быстрее.
+var sanity: float = 1.0
+const SANITY_DRAIN_PER_SEC := 1.0 / 240.0
+const SANITY_EYES_MULT := 3.0
+const SANITY_REFILL_EYES := 0.12
+const SANITY_REFILL_OSU := 0.18
 
 var _ambient: AudioStreamPlayer
 var _sfx: AudioStreamPlayer
@@ -65,6 +75,19 @@ func _ready() -> void:
 		amb.loop_end = int(amb.get_length() * amb.mix_rate)
 		_ambient.stream = amb
 		_ambient.play()
+
+
+func _process(delta: float) -> void:
+	if sanity <= 0.0 or get_flag("ended") or ui_blocked:
+		return
+	var rate := SANITY_DRAIN_PER_SEC
+	if eyes_closed:
+		rate *= SANITY_EYES_MULT
+	sanity = maxf(0.0, sanity - rate * delta)
+	sanity_changed.emit(sanity)
+	if sanity <= 0.0:
+		set_flag("ended", true)
+		sanity_depleted.emit()
 
 
 # ---------------------------------------------------------------- инвентарь
@@ -142,6 +165,13 @@ func set_eyes(closed: bool) -> void:
 	eyes_changed.emit(closed)
 
 
+func restore_sanity(amount: float) -> void:
+	if get_flag("ended") or sanity <= 0.0:
+		return
+	sanity = clampf(sanity + amount, 0.0, 1.0)
+	sanity_changed.emit(sanity)
+
+
 func set_objective(text: String) -> void:
 	if objective == text:
 		return
@@ -181,6 +211,8 @@ func reset() -> void:
 	code_owner = null
 	eyes_closed = false
 	objective = ""
+	sanity = 1.0
+	sanity_changed.emit(sanity)
 	_scare_player.stop()
 	_spawn_player.stop()
 	_sfx.stop()

@@ -60,6 +60,8 @@ func shake(amp: float, duration: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if GameState.get_flag("ended"):
+		return
 	if GameState.ui_blocked:
 		return
 	if GameState.eyes_closed:
@@ -98,6 +100,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if GameState.get_flag("ended"):
+		velocity = Vector3.ZERO
+		GameState.set_prompt("")
+		return
+
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 

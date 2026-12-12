@@ -7,12 +7,15 @@ extends Control
 signal finished(success: bool)
 
 const FONT_PATH := "res://fonts/Caveat.ttf"
-const NOTE_COUNT := 8
-const START_TIME := 0.8
-const BEAT := 1.0
-const WINDOW := 0.85
-const RADIUS := 46.0
-const DURATION := 9.4
+const NOTE_COUNT := 10
+# Кольцо появляется за WINDOW до удара; удар — ровно на 0.8 + i*BEAT,
+# туда же ставится голос в monster_hum.wav.
+const START_TIME := 0.08
+const BEAT := 0.82
+const WINDOW := 0.72
+const RADIUS := 42.0
+const DURATION := 9.6
+const HITS_TO_WIN := 6
 
 var _font: FontVariation
 var _t: float = 0.0
@@ -46,7 +49,7 @@ func _ready() -> void:
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(hint)
 
-	_score = _make_label("попадания: 0 / 8", 26, Color(0.82, 0.75, 0.6, 0.9))
+	_score = _make_label("попадания: 0 / %d" % NOTE_COUNT, 26, Color(0.82, 0.75, 0.6, 0.9))
 	_score.position = Vector2(0, vp.y - 90)
 	_score.size = Vector2(vp.x, 34)
 	_score.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -112,10 +115,10 @@ func _input(event: InputEvent) -> void:
 			if n["judged"]:
 				continue
 			var hit_time: float = float(n["start"]) + WINDOW
-			if absf(_t - hit_time) > 0.22:
+			if absf(_t - hit_time) > 0.16:
 				continue
 			var d: float = mouse.distance_to(n["pos"])
-			if d <= RADIUS + 12.0 and d < best_d:
+			if d <= RADIUS + 9.0 and d < best_d:
 				best_d = d
 				best = n
 		if not best.is_empty():
@@ -139,7 +142,7 @@ func _finish() -> void:
 	_done = true
 	if _hum.stream != null:
 		_hum.stop()
-	finished.emit(_hits >= 5)
+	finished.emit(_hits >= HITS_TO_WIN)
 
 
 func _draw() -> void:

@@ -11,6 +11,7 @@ const FONT_NEUCHA_PATH := "res://fonts/Neucha.ttf"
 const FONT_MARCK_PATH := "res://fonts/MarckScript-Regular.ttf"
 const FONT_SERIF_PATH := "res://fonts/YesevaOne-Regular.ttf"
 const UI := "res://ui/"
+const SANITY_BAR := preload("res://sanity_bar.gd")
 
 const COL_CREAM := Color(0.68, 0.63, 0.52)
 const COL_DIM := Color(0.44, 0.40, 0.33)
@@ -71,8 +72,15 @@ const RICK_FRAME_DT := 0.1
 var _eyes_overlay: ColorRect
 var _fade: ColorRect
 
+var _sanity_root: VBoxContainer
+var _sanity_bar: Control
+var _sanity_label: Label
+var _eyes_signal_flash: ColorRect
+var _eyes_signal_label: Label
+
 var _modal: String = ""
 var _code: String = ""
+var _intro_active: bool = false
 
 
 func _ready() -> void:
@@ -90,10 +98,13 @@ func _ready() -> void:
 	GameState.code_lock_requested.connect(_open_code_lock)
 	GameState.ending_requested.connect(show_ending)
 	GameState.objective_changed.connect(_set_objective)
+	GameState.sanity_changed.connect(_on_sanity_changed)
+	GameState.sanity_depleted.connect(_on_sanity_depleted)
 
 	_update_items()
 	_set_prompt("")
 	GameState.set_objective("Осмотреться. Дверь спальни заперта")
+	_on_sanity_changed(GameState.sanity)
 
 	get_tree().create_timer(1.2).timeout.connect(
 		func(): GameState.notify("Ты не помнишь, как здесь оказался. Осмотрись")
@@ -150,6 +161,8 @@ func _build_ui() -> void:
 	_objective.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	root.add_child(_objective)
 
+	_make_sanity_bar(root)
+
 	_items = _label("", _hand_p, 24, Color(0.56, 0.51, 0.42, 0.85))
 	_items.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_items.offset_left = 32
@@ -195,9 +208,77 @@ func _build_ui() -> void:
 	_eyes_overlay.visible = false
 	root.add_child(_eyes_overlay)
 
+	_eyes_signal_flash = ColorRect.new()
+	_eyes_signal_flash.color = Color(0.86, 0.80, 0.64, 0.0)
+	_eyes_signal_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_eyes_signal_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_eyes_overlay.add_child(_eyes_signal_flash)
+
+	_eyes_signal_label = _label("тишина. она ушла", _hand_p, 46, Color(0.80, 0.74, 0.60, 1.0))
+	_eyes_signal_label.set_anchors_preset(Control.PRESET_CENTER)
+	_eyes_signal_label.offset_left = -520
+	_eyes_signal_label.offset_top = -40
+	_eyes_signal_label.offset_right = 520
+	_eyes_signal_label.offset_bottom = 40
+	_eyes_signal_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_eyes_signal_label.modulate.a = 0.0
+	_eyes_overlay.add_child(_eyes_signal_label)
+
+	# Полоса рассудка должна оставаться видимой поверх затемнения от закрытых глаз.
+	root.move_child(_sanity_root, _eyes_overlay.get_index() + 1)
+
 	_build_intro(root)
 	_build_jumpscare()
 	_build_gameover()
+
+
+func _make_sanity_bar(root: Control) -> void:
+	_sanity_root = VBoxContainer.new()
+	_sanity_root.name = "Sanity"
+	_sanity_root.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_sanity_root.offset_left = -310
+	_sanity_root.offset_top = -58
+	_sanity_root.offset_right = -32
+	_sanity_root.offset_bottom = -10
+	_sanity_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sanity_root.add_theme_constant_override("separation", 1)
+	root.add_child(_sanity_root)
+
+	_sanity_bar = SANITY_BAR.new()
+	_sanity_bar.custom_minimum_size = Vector2(250, 12)
+	_sanity_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sanity_root.add_child(_sanity_bar)
+
+	_sanity_label = _label("рассудок", _hand_p, 21, Color(0.56, 0.51, 0.42, 0.85))
+	_sanity_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sanity_root.add_child(_sanity_label)
+
+
+func _on_sanity_changed(value: float) -> void:
+	if not is_instance_valid(_sanity_bar):
+		return
+	var v := clampf(value, 0.0, 1.0)
+	_sanity_bar.call("set_value", v)
+	if is_instance_valid(_sanity_label):
+		_sanity_label.modulate.a = 1.0 if v > 0.2 else 0.62
+
+
+func _on_sanity_depleted() -> void:
+	GameState.set_flag("ended", true)
+	show_game_over()
+
+
+func eyes_signal() -> void:
+	if not is_instance_valid(_eyes_signal_flash) or not is_instance_valid(_eyes_signal_label):
+		return
+	_eyes_signal_flash.color = Color(0.86, 0.80, 0.64, 0.0)
+	_eyes_signal_label.modulate.a = 0.0
+	var t := create_tween()
+	t.tween_property(_eyes_signal_flash, "color:a", 0.85, 0.06)
+	t.parallel().tween_property(_eyes_signal_label, "modulate:a", 1.0, 0.12)
+	t.tween_property(_eyes_signal_flash, "color:a", 0.0, 0.7)
+	t.tween_interval(0.45)
+	t.tween_property(_eyes_signal_label, "modulate:a", 0.0, 0.5)
 
 
 func _build_gameover() -> void:
@@ -267,6 +348,7 @@ func monster_alert() -> void:
 
 func show_game_over() -> void:
 	_modal = "gameover"
+	GameState.set_flag("ended", true)
 	_gameover.visible = true
 	GameState.block_ui(true)
 	_set_modal_hud_visible(false)
@@ -690,20 +772,19 @@ func _build_intro(root: Control) -> void:
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_fade.add_child(sub)
 
-	var hint := _label("WASD — идти    Shift — бежать    E — действие    Q — закрыть глаза",
+	var hint := _label("WASD — идти    Shift — бежать    E — действие    Q — закрыть глаза\nклик — начать",
 		_hand_p, 24, Color(0.66, 0.60, 0.48, 0.9))
 	hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	hint.offset_left = -560
-	hint.offset_top = -110
+	hint.offset_top = -120
 	hint.offset_right = 560
-	hint.offset_bottom = -76
+	hint.offset_bottom = -66
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_fade.add_child(hint)
 
-	var tween := create_tween()
-	tween.tween_interval(1.8)
-	tween.tween_property(_fade, "modulate:a", 0.0, 2.2)
-	tween.tween_callback(func(): _fade.visible = false)
+	# Интро показывается сразу и ждёт клика.
+	_fade.visible = true
+	_intro_active = true
 
 
 # ------------------------------------------------------------------ update
@@ -808,6 +889,13 @@ func show_note(title: String, body: String, hand: String = "protagonist") -> voi
 	_note_body.add_theme_font_override("font", s["font"])
 	_note_body.add_theme_font_size_override("font_size", s["body"])
 	_note_body.add_theme_color_override("font_color", s["ink"])
+	# Бумага светлая, шрифт и так рукописный — тень только мешает читать.
+	_note_title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.14))
+	_note_title.add_theme_constant_override("shadow_offset_x", 1)
+	_note_title.add_theme_constant_override("shadow_offset_y", 1)
+	_note_body.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.12))
+	_note_body.add_theme_constant_override("shadow_offset_x", 1)
+	_note_body.add_theme_constant_override("shadow_offset_y", 1)
 	_note_bg.texture = load(UI + str(s["bg"]) + ".png")
 	_note_page.rotation = deg_to_rad(float(s["rot"]))
 	_note_root.visible = true
@@ -918,6 +1006,8 @@ func _set_modal_hud_visible(value: bool) -> void:
 	_objective.visible = value and not _objective.text.is_empty()
 	_items.visible = value and _items_left > 0.0
 	_notify_label.visible = value
+	if is_instance_valid(_sanity_root):
+		_sanity_root.visible = value
 
 
 func show_ending() -> void:
@@ -931,9 +1021,12 @@ func show_ending() -> void:
 
 
 func skip_intro() -> void:
+	_intro_active = false
 	if is_instance_valid(_fade):
 		_fade.visible = false
 		_fade.modulate.a = 0.0
+	_set_modal_hud_visible(true)
+	GameState.block_ui(false)
 
 
 func set_prompt_text(text: String) -> void:
@@ -946,6 +1039,17 @@ func notify_text(text: String) -> void:
 
 # ------------------------------------------------------------------- input
 func _unhandled_input(event: InputEvent) -> void:
+	if _intro_active:
+		if event is InputEventMouseButton and event.pressed \
+				and event.button_index == MOUSE_BUTTON_LEFT:
+			_intro_active = false
+			GameState.block_ui(false)
+			_set_modal_hud_visible(true)
+			var t := create_tween()
+			t.tween_property(_fade, "modulate:a", 0.0, 1.0)
+			t.tween_callback(func(): _fade.visible = false)
+			get_viewport().set_input_as_handled()
+		return
 	if _modal == "note":
 		if event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel"):
 			_close_note()
