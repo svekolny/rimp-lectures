@@ -5,3 +5,5 @@ _shots/
 _tools/
 *.log
 dist/
+
+~$*
