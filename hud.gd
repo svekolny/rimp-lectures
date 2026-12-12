@@ -501,8 +501,8 @@ func _build_note(root: Control) -> void:
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 78)
 	margin.add_theme_constant_override("margin_right", 78)
-	margin.add_theme_constant_override("margin_top", 66)
-	margin.add_theme_constant_override("margin_bottom", 54)
+	margin.add_theme_constant_override("margin_top", 48)
+	margin.add_theme_constant_override("margin_bottom", 30)
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_note_page.add_child(margin)
 
@@ -623,7 +623,7 @@ func _build_ending(root: Control) -> void:
 	_ending_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_ending.add_child(_ending_sub)
 
-	var hint := _label("R — начать заново", _hand_p, 24, COL_DIM)
+	var hint := _label("R — выйти", _hand_p, 24, COL_DIM)
 	hint.set_anchors_preset(Control.PRESET_CENTER)
 	hint.offset_left = -300
 	hint.offset_top = 110
@@ -861,19 +861,19 @@ func _note_style(hand: String) -> Dictionary:
 	match hand:
 		"woman":
 			return {"font": _hand_woman, "title": 34, "body": 27, "ink": Color(0.24, 0.17, 0.13),
-				"bg": "note_cream", "rot": 0.8}
+				"bg": "note_cream", "rot": 0.0}
 		"master":
 			return {"font": _hand_master, "title": 36, "body": 28, "ink": Color(0.18, 0.17, 0.17),
-				"bg": "note_cream", "rot": -0.6}
+				"bg": "note_cream", "rot": 0.0}
 		"scratched":
 			return {"font": _hand_woman, "title": 28, "body": 23, "ink": Color(0.20, 0.18, 0.16),
-				"bg": "note_grey", "rot": -1.6}
+				"bg": "note_grey", "rot": 0.0}
 		"plaque":
 			return {"font": _serif, "title": 26, "body": 22, "ink": Color(0.20, 0.15, 0.10),
 				"bg": "note_yellow", "rot": 0.0}
 		_:
 			return {"font": _hand_p, "title": 38, "body": 29, "ink": COL_INK,
-				"bg": "note_light", "rot": -1.1}
+				"bg": "note_light", "rot": 0.0}
 
 
 func show_note(title: String, body: String, hand: String = "protagonist") -> void:
@@ -901,6 +901,33 @@ func show_note(title: String, body: String, hand: String = "protagonist") -> voi
 	_note_root.visible = true
 	GameState.block_ui(true)
 	_set_modal_hud_visible(false)
+	call_deferred("_fit_note")
+
+
+func _fit_note() -> void:
+	# Бумага подстраивается под текст: короткие записки больше не висят
+	# на огромном пустом листе.
+	if _note_page == null or not _note_root.visible:
+		return
+	await get_tree().process_frame
+	if _note_page == null or not _note_root.visible:
+		return
+	var title_font := _note_title.get_theme_font("font")
+	var title_size := _note_title.get_theme_font_size("font_size")
+	var body_font := _note_body.get_theme_font("font")
+	var body_size := _note_body.get_theme_font_size("font_size")
+	var body_spacing := _note_body.get_theme_constant("line_spacing")
+	var title_lines := _note_title.get_line_count()
+	var body_lines := _note_body.get_line_count()
+	var title_h := float(title_lines) * title_font.get_height(title_size)
+	var body_h := float(body_lines) * body_font.get_height(body_size) \
+		+ float(max(0, body_lines - 1)) * float(body_spacing)
+	var w := 780.0
+	var h := clampf(48.0 + title_h + 16.0 + body_h + 30.0, 240.0, 600.0)
+	_note_page.size = Vector2(w, h)
+	_note_page.pivot_offset = Vector2(w * 0.5, h * 0.5)
+	var vp := get_viewport().get_visible_rect().size
+	_note_page.position = Vector2((vp.x - w) * 0.5, (vp.y - h) * 0.5)
 
 
 func _close_note() -> void:
